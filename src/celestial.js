@@ -65,7 +65,7 @@ Celestial.display = function(config) {
   
   mapProjection = Celestial.projection(cfg.projection).rotate(rotation).translate([canvaswidth/2, canvasheight/2]).scale(scale * zoomlevel);
     
-  zoom = d3.geo.zoom().projection(mapProjection).center([canvaswidth/2, canvasheight/2]).scaleExtent([scale, scale * zoomextent]).on("zoom.redraw", redraw);
+  zoom = d3.geo.zoom().projection(mapProjection).center([canvaswidth/2, canvasheight/2]).scaleExtent([scale * 0.1, scale * zoomextent]).on("zoom.redraw", redraw);
   // Set initial zoom level
   scale *= zoomlevel;
 
@@ -373,7 +373,7 @@ Celestial.display = function(config) {
     scale = projectionSetting.scale * width/1024;
     //canvas.attr("width", width).attr("height", height);
     canvas.style("width", px(canvaswidth)).style("height", px(canvasheight)).attr("width", canvaswidth * pixelRatio).attr("height", canvasheight * pixelRatio);
-    zoom.scaleExtent([scale, scale * zoomextent]).scale(scale * zoomlevel);
+    zoom.scaleExtent([scale * 0.1, scale * zoomextent]).scale(scale * zoomlevel);
     mapProjection.translate([canvaswidth/2, canvasheight/2]).scale(scale * zoomlevel);
     if (parent) parent.style.height = px(height);
     scale *= zoomlevel;
@@ -440,7 +440,7 @@ Celestial.display = function(config) {
       mapProjection = Celestial.projection(config.projection).rotate(rot).translate([canvaswidth/2, canvasheight/2]).scale(scale * zoomlevel);
       map.projection(mapProjection);
       setClip(projectionSetting.clip); 
-      zoom.projection(mapProjection).scaleExtent([scale, scale * zoomextent]).scale(scale * zoomlevel);
+      zoom.projection(mapProjection).scaleExtent([scale * 0.1, scale * zoomextent]).scale(scale * zoomlevel);
       cfg.adaptable = bAdapt;
       scale *= zoomlevel;
       redraw();
